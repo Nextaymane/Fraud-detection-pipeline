@@ -1,0 +1,4 @@
+confluent-kafka[avro]==2.3.0
+redis==5.0.1
+faker==22.0.0
+python-dotenv==1.0.0

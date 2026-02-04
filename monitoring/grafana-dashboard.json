@@ -1,0 +1,64 @@
+{
+  "dashboard": {
+    "title": "Fraud Detection System Monitoring",
+    "tags": ["fraud", "detection", "realtime"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Transactions per Second",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(transactions_total[1m])",
+            "legendFormat": "TPS"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Fraud Detection Rate",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(fraud_detected_total[1m])",
+            "legendFormat": "Frauds/sec"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "PostgreSQL Connections",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "pg_stat_database_numbackends",
+            "legendFormat": "Active Connections"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Redis Memory Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "redis_memory_used_bytes",
+            "legendFormat": "Memory Used"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Kafka Consumer Lag",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "kafka_consumer_lag",
+            "legendFormat": "Consumer Lag"
+          }
+        ]
+      }
+    ]
+  }
+}
